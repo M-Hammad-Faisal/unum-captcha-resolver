@@ -1,0 +1,18 @@
+{
+  "name": "unum-captcha-resolver",
+  "version": "1.0.0",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "captcha": "node src/app.js",
+    "dev": "node src/app.js"
+  },
+  "keywords": ["captcha", "automation", "2captcha", "playwright", "unum", "recaptcha"],
+  "author": "Muhammad Hammad Faisal <hammadfaisal178@gmail.com>",
+  "license": "MIT",
+  "type": "module",
+  "description": "A modular CAPTCHA solver for Unum Dental website using 2Captcha and Playwright",
+  "dependencies": {
+    "playwright": "^1.55.1"
+  }
+}
