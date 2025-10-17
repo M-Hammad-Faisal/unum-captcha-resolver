@@ -1,153 +1,119 @@
-# Renaissance CAPTCHA Solver
+# Unum reCAPTCHA v3 Solver - Streamlined Version
 
-A lightweight, modular CAPTCHA solver for AWS WAF CAPTCHAs using 2Captcha and Playwright. Built with modern ES6 modules and minimal dependencies.
-
-## Project Structure
-
-```
-renaissance-catptcha/
-├── src/
-│   └── app.js              # Main application file
-├── utils/
-│   ├── browserUtils.js     # Browser management utilities
-│   ├── apiUtils.js         # 2Captcha API utilities
-│   └── captchaUtils.js     # CAPTCHA processing utilities
-├── config/
-│   └── constants.js        # Configuration constants
-├── package.json            # Project configuration
-├── .env                    # Environment variables (optional)
-└── README.md              # This file
-```
-
-## Setup
-
-1. **Clone the repository and install dependencies:**
-   ```bash
-   npm install
-   ```
-   
-   **Note**: Only Playwright is required as a dependency! We use native Node.js features for HTTP requests and environment variables.
-
-2. **Install Playwright browsers:**
-   ```bash
-   npx playwright install chromium
-   ```
-
-3. **Set your 2Captcha API key:**
-   
-   **Option 1**: Export as environment variable:
-   ```bash
-   export CAPTCHA_API_KEY=your_2captcha_api_key_here
-   npm start
-   ```
-   
-   **Option 2**: Pass directly when running:
-   ```bash
-   CAPTCHA_API_KEY=your_2captcha_api_key_here npm start
-   ```
-   
-   **Option 3**: Create a `.env` file (you'll need to handle loading yourself):
-   ```bash
-   echo "CAPTCHA_API_KEY=your_2captcha_api_key_here" > .env
-   # Then export it: source .env && npm start
-   ```
-
-## Usage
-
-### Running the application:
-
-```bash
-# Using npm scripts
-npm start
-# or
-npm run captcha
-# or
-npm run dev
-```
-
-### Direct execution:
-```bash
-node src/app.js
-```
-
-## Configuration
-
-All configuration is centralized in `config/constants.js`:
-
-- **API Configuration**: 2Captcha API URLs and key (from environment variables)
-- **Retry Settings**: Max retries and timeout values
-- **Browser Settings**: Headless mode and timeouts
-- **Target Website**: URL and selectors
-- **CAPTCHA Grid**: Size and dimensions
-
-**Zero-dependency configuration**: No external libraries needed for config management!
-
-## Architecture
-
-### Classes and Utilities
-
-1. **CaptchaSolver** (`src/app.js`)
-   - Main orchestrator class
-   - Manages the complete workflow
-   - Handles retries and error management
-
-2. **BrowserUtils** (`utils/browserUtils.js`)
-   - Browser initialization and management
-   - Page navigation and interaction
-   - Response interception for API data
-
-3. **ApiUtils** (`utils/apiUtils.js`)
-   - 2Captcha API integration using native `fetch()`
-   - Task submission and result polling
-   - Error handling for API responses
-   - Zero external HTTP dependencies
-
-4. **CaptchaUtils** (`utils/captchaUtils.js`)
-   - Grid task preparation
-   - Solution application
-   - Data validation utilities
-
-## Environment Variables
-
-- `CAPTCHA_API_KEY`: Your 2Captcha API key (required)
-
-**Note**: No .env file loading is included by default. Set environment variables directly in your shell or pass them when running the application.
+A simplified automated solution for solving reCAPTCHA v3 challenges on the Unum platform using 2captcha service, optimized based on 2Captcha support recommendations.
 
 ## Features
 
-- **🏗️ Modern ES6 Modules**: Clean `import`/`export` syntax
-- **⚡ Minimal Dependencies**: Only Playwright required (75% reduction!)
-- **🌐 Native HTTP**: Uses built-in `fetch()` instead of axios
-- **🔧 Zero-Config Environment**: Direct environment variable usage
-- **🏛️ Modular Architecture**: Clean separation of concerns
-- **⚠️ Error Handling**: Comprehensive error management and retries
-- **⚙️ Configurable**: Easy to modify settings and parameters
-- **📝 Logging**: Detailed console output for debugging
-- **⏱️ Timeout Management**: Handles CAPTCHA refresh scenarios
+- **Streamlined Workflow**: Simplified process focusing on core functionality
+- **Optimized 2Captcha Integration**: Implements 2Captcha support recommendations
+- **Higher Success Rate**: Uses minScore 0.6-0.7 and removes action parameter
+- **Automatic Retry Logic**: Reloads page and retries up to 3 times on failure
+- **API Interception**: Monitors /Multifactor/SendCode endpoint responses
+- **Real-time Monitoring**: Clear progress tracking and result reporting
 
-## Development
+## Prerequisites
 
-### Modern JavaScript
-- **ES6 Modules**: Uses `import`/`export` instead of CommonJS
-- **Native APIs**: Leverages built-in Node.js capabilities
-- **Type**: Set to `"module"` in package.json
+- Node.js (v14 or higher)
+- Valid 2captcha API key
+- Unum account credentials
 
-### Architecture
-The codebase follows a modular approach with clear separation between:
-- **Configuration management** (environment variables)
-- **Browser automation** (Playwright integration)
-- **API interactions** (native fetch with 2Captcha)
-- **CAPTCHA processing** (grid handling and solution application)
-- **Main application logic** (orchestration and retry management)
+## Installation
 
-Each module can be easily tested and modified independently.
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd unum-captcha-resolver
+```
 
-## Scripts
+2. Install dependencies:
+```bash
+npm install
+```
 
-- `npm start`: Run the application
-- `npm run captcha`: Alias for start  
-- `npm run dev`: Development mode (same as start)
+3. Create a `.env` file in the root directory:
+```env
+CAPTCHA_API_KEY=your_2captcha_api_key_here
+USERNAME=your_unum_username
+PASSWORD=your_unum_password
+```
 
-**Simplified**: Removed unnecessary build scripts to keep it lightweight!
+## Usage
 
-MIT License
+### Run the streamlined solver:
+```bash
+npm start
+```
+
+## Streamlined Workflow
+
+Based on 2Captcha support recommendations, the solver follows this optimized process:
+
+1. **Navigate to Site**: Goes to Unum login page
+2. **Enter Credentials**: Inputs username and password
+3. **Login**: Performs authentication
+4. **Extract Sitekey**: Waits for and extracts reCAPTCHA sitekey
+5. **Submit to 2Captcha**: Calls API with minScore 0.6-0.7 (no action parameter)
+6. **Poll for Solution**: Waits for captcha token
+7. **Inject Token**: Injects token into the site
+8. **Intercept API**: Monitors /Multifactor/SendCode endpoint
+9. **Click Send Code**: Triggers the send code action
+10. **Check Result**: Analyzes API response
+11. **Wait for Success**: Looks for email verification input
+12. **Retry if Needed**: Reloads and retries up to 3 times on failure
+
+## Key Optimizations
+
+### 2Captcha Configuration
+- **Higher minScore**: Uses 0.6-0.7 instead of 0.3 for better success rate
+- **No Action Parameter**: Removed as recommended by 2Captcha support
+- **Retry with Lower Score**: Falls back to 0.6 on retry attempts
+
+### Error Handling
+- **Automatic Retries**: Up to 3 attempts with page reload
+- **API Monitoring**: Real-time tracking of SendCode API responses
+- **Graceful Degradation**: Continues even if verification input not found
+
+### User Experience
+- **Clear Progress**: Step-by-step status updates with emojis
+- **Browser Persistence**: Keeps browser open for manual verification code entry
+- **Detailed Logging**: Shows API responses and current page state
+
+## Configuration
+
+Key settings in `config/constants.js`:
+- **LOGIN_URL**: Unum login page URL
+- **SELECTORS**: CSS selectors for page elements
+- **TIMEOUTS**: Wait times for various operations
+
+## Troubleshooting
+
+### Common Issues
+
+1. **Low Success Rate**: The solver now uses higher minScore (0.6-0.7) as recommended
+2. **API Failures**: Automatic retry logic handles temporary failures
+3. **Network Issues**: Built-in error detection and retry mechanisms
+4. **Verification Input**: Browser stays open for manual code entry
+
+### Success Indicators
+- ✅ Login successful
+- ✅ Sitekey extracted
+- ✅ Task submitted to 2captcha
+- ✅ Captcha solved
+- ✅ Token injected successfully
+- ✅ Send code API call successful (200 OK)
+- ✅ Email verification input appeared
+
+## 2Captcha Reporting
+
+As recommended by 2Captcha support, use their reporting feature for both correct and incorrect answers:
+- **Report URL**: https://2captcha.com/2captcha-api#complain
+- **Benefits**: Reduces costs for failed solutions and improves accuracy
+- **Result**: Better worker assignment and prioritized requests
+
+## License
+
+This project is for educational and testing purposes only. Please ensure compliance with the terms of service of all platforms involved.
+
+## Disclaimer
+
+This tool is intended for legitimate testing and automation purposes. Users are responsible for ensuring their usage complies with applicable terms of service and legal requirements.
